@@ -1,0 +1,1337 @@
+<!doctype html>
+<html lang="id" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Panduan Ramadhan Interaktif</title>
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&amp;family=Quicksand:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <style>
+    * { font-family: 'Quicksand', sans-serif; }
+    .arabic { font-family: 'Amiri', serif; }
+    
+    @keyframes twinkle {
+      0%, 100% { opacity: 0.3; transform: scale(1); }
+      50% { opacity: 1; transform: scale(1.2); }
+    }
+    
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(251, 191, 36, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(251, 191, 36, 0.6); }
+    }
+    
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .animate-twinkle { animation: twinkle 2s ease-in-out infinite; }
+    .animate-float { animation: float 3s ease-in-out infinite; }
+    .animate-pulse-glow { animation: pulse-glow 2s ease-in-out infinite; }
+    .animate-slideIn { animation: slideIn 0.5s ease-out forwards; }
+    
+    .star {
+      position: absolute;
+      background: #fbbf24;
+      border-radius: 50%;
+    }
+    
+    .gradient-ramadhan {
+      background: linear-gradient(135deg, #1e1b4b 0%, #312e81 30%, #4c1d95 60%, #5b21b6 100%);
+    }
+    
+    .gradient-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.15) 0%, rgba(255,255,255,0.05) 100%);
+      backdrop-filter: blur(10px);
+    }
+    
+    .gradient-btn {
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 50%, #fcd34d 100%);
+    }
+    
+    .gradient-btn-green {
+      background: linear-gradient(135deg, #059669 0%, #10b981 50%, #34d399 100%);
+    }
+    
+    .checkbox-custom:checked {
+      background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+    }
+    
+    .nav-item {
+      transition: all 0.3s ease;
+    }
+    
+    .nav-item:hover, .nav-item.active {
+      transform: scale(1.05);
+      background: linear-gradient(135deg, #f59e0b 0%, #fbbf24 100%);
+    }
+    
+    .page-content {
+      display: none;
+    }
+    
+    .page-content.active {
+      display: block;
+      animation: slideIn 0.5s ease-out;
+    }
+    
+    .compass-ring {
+      background: conic-gradient(from 0deg, #fbbf24, #f59e0b, #d97706, #f59e0b, #fbbf24);
+    }
+    
+    .qibla-needle {
+      transition: transform 0.5s ease-out;
+    }
+    
+    ::-webkit-scrollbar { width: 8px; }
+    ::-webkit-scrollbar-track { background: rgba(255,255,255,0.1); border-radius: 10px; }
+    ::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #fbbf24, #f59e0b); border-radius: 10px; }
+  </style>
+  <style>body { box-sizing: border-box; }</style>
+ </head>
+ <body class="h-full overflow-auto gradient-ramadhan text-white">
+  <div id="app" class="min-h-full w-full relative overflow-hidden"><!-- Stars Background -->
+   <div id="stars-container" class="fixed inset-0 pointer-events-none overflow-hidden"></div><!-- AUTH SCREEN -->
+   <div id="auth-screen" class="fixed inset-0 z-50 flex items-center justify-center p-4 gradient-ramadhan">
+    <div id="stars-container-auth" class="fixed inset-0 pointer-events-none overflow-hidden"></div><!-- Moon Decoration -->
+    <div class="fixed top-4 right-4 w-20 h-20 md:w-28 md:h-28 animate-float z-10 pointer-events-none">
+     <div class="relative w-full h-full">
+      <div class="absolute inset-0 bg-gradient-to-br from-yellow-200 via-yellow-300 to-yellow-400 rounded-full animate-pulse-glow"></div>
+      <div class="absolute top-2 right-2 w-14 h-14 md:w-20 md:h-20 bg-gradient-to-br from-indigo-900 to-purple-900 rounded-full"></div>
+     </div>
+    </div>
+    <div class="w-full max-w-md relative z-10"><!-- Login Form -->
+     <div id="login-form" class="gradient-card rounded-3xl p-8 border border-white/20 shadow-2xl">
+      <div class="text-center mb-8">
+       <div class="text-6xl mb-4 animate-float">
+        🌙
+       </div>
+       <h1 class="text-3xl font-bold bg-gradient-to-r from-yellow-300 via-yellow-400 to-orange-400 bg-clip-text text-transparent">Ramadhan Mubarak</h1>
+       <p class="text-purple-200 mt-2">Jurnal Tracking Ibadah Digital</p>
+      </div>
+      <form onsubmit="handleLogin(event)" class="space-y-4">
+       <div><label class="text-yellow-300 text-sm font-semibold block mb-2">👤 Username</label> <input type="text" id="login-username" placeholder="Masukkan username" class="w-full bg-black/30 border border-yellow-400/30 rounded-xl py-3 px-4 text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 transition-all" required>
+       </div>
+       <div><label class="text-yellow-300 text-sm font-semibold block mb-2">🔐 Password</label> <input type="password" id="login-password" placeholder="Masukkan password" class="w-full bg-black/30 border border-yellow-400/30 rounded-xl py-3 px-4 text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 transition-all" required>
+       </div><button type="submit" class="w-full gradient-btn text-gray-900 font-bold py-3 rounded-xl hover:opacity-90 transition-all transform hover:scale-105 shadow-lg mt-6">🔓 Login</button>
+      </form>
+      <div class="mt-6 pt-6 border-t border-white/20 text-center">
+       <p class="text-purple-200 text-sm">Belum punya akun?</p><button onclick="toggleForm('signup')" class="text-yellow-300 font-bold hover:text-yellow-200 transition-all mt-2">✨ Buat Akun Baru</button>
+      </div>
+     </div><!-- Signup Form -->
+     <div id="signup-form" class="gradient-card rounded-3xl p-8 border border-white/20 shadow-2xl" style="display:none;">
+      <div class="text-center mb-8">
+       <div class="text-6xl mb-4 animate-float">
+        ✨
+       </div>
+       <h1 class="text-3xl font-bold bg-gradient-to-r from-yellow-300 via-yellow-400 to-orange-400 bg-clip-text text-transparent">Daftar Akun</h1>
+       <p class="text-purple-200 mt-2">Mari Tracking Ibadah Ramadhanmu</p>
+      </div>
+      <form onsubmit="handleSignup(event)" class="space-y-3">
+       <div><label class="text-yellow-300 text-sm font-semibold block mb-2">📝 Nama Lengkap</label> <input type="text" id="signup-fullname" placeholder="Nama lengkap kamu" class="w-full bg-black/30 border border-yellow-400/30 rounded-xl py-2 px-4 text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 transition-all text-sm" required>
+       </div>
+       <div><label class="text-yellow-300 text-sm font-semibold block mb-2">👤 Username</label> <input type="text" id="signup-username" placeholder="Username minimal 4 karakter" class="w-full bg-black/30 border border-yellow-400/30 rounded-xl py-2 px-4 text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 transition-all text-sm" minlength="4" required>
+       </div>
+       <div><label class="text-yellow-300 text-sm font-semibold block mb-2">📚 Kelas</label> <select id="signup-class" class="w-full bg-black/30 border border-yellow-400/30 rounded-xl py-2 px-4 text-white focus:outline-none focus:border-yellow-400 transition-all text-sm" required> <option value="">Pilih Kelas</option> <option value="VII A">VII A</option> <option value="VII B">VII B</option> <option value="VII C">VII C</option> <option value="VIII A">VIII A</option> <option value="VIII B">VIII B</option> <option value="VIII C">VIII C</option> <option value="IX A">IX A</option> <option value="IX B">IX B</option> <option value="IX C">IX C</option> </select>
+       </div>
+       <div><label class="text-yellow-300 text-sm font-semibold block mb-2">🏫 Sekolah</label> <input type="text" id="signup-school" placeholder="Nama sekolahmu" class="w-full bg-black/30 border border-yellow-400/30 rounded-xl py-2 px-4 text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 transition-all text-sm" required>
+       </div>
+       <div><label class="text-yellow-300 text-sm font-semibold block mb-2">🔐 Password</label> <input type="password" id="signup-password" placeholder="Password minimal 6 karakter" class="w-full bg-black/30 border border-yellow-400/30 rounded-xl py-2 px-4 text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 transition-all text-sm" minlength="6" required>
+       </div>
+       <div><label class="text-yellow-300 text-sm font-semibold block mb-2">🔐 Konfirmasi Password</label> <input type="password" id="signup-confirm-password" placeholder="Ulangi password" class="w-full bg-black/30 border border-yellow-400/30 rounded-xl py-2 px-4 text-white placeholder-gray-400 focus:outline-none focus:border-yellow-400 transition-all text-sm" required>
+       </div><button type="submit" class="w-full gradient-btn text-gray-900 font-bold py-3 rounded-xl hover:opacity-90 transition-all transform hover:scale-105 shadow-lg mt-4">📝 Daftar Sekarang</button>
+      </form>
+      <div class="mt-6 pt-6 border-t border-white/20 text-center">
+       <p class="text-purple-200 text-sm">Sudah punya akun?</p><button onclick="toggleForm('login')" class="text-yellow-300 font-bold hover:text-yellow-200 transition-all mt-2">🔓 Kembali ke Login</button>
+      </div>
+     </div>
+    </div>
+   </div><!-- MAIN APP (Hidden until login) -->
+   <div id="main-app" style="display:none;"><!-- Moon Decoration -->
+    <div class="fixed top-4 right-4 w-20 h-20 md:w-28 md:h-28 animate-float z-10 pointer-events-none">
+     <div class="relative w-full h-full">
+      <div class="absolute inset-0 bg-gradient-to-br from-yellow-200 via-yellow-300 to-yellow-400 rounded-full animate-pulse-glow"></div>
+      <div class="absolute top-2 right-2 w-14 h-14 md:w-20 md:h-20 bg-gradient-to-br from-indigo-900 to-purple-900 rounded-full"></div>
+     </div>
+    </div><!-- Header -->
+    <header class="relative z-20 pt-6 pb-4 px-4 text-center">
+     <h1 id="main-title" class="text-2xl md:text-4xl font-bold bg-gradient-to-r from-yellow-300 via-yellow-400 to-orange-400 bg-clip-text text-transparent drop-shadow-lg">🌙 Panduan Ramadhan Mubarak 🌙</h1>
+     <p id="greeting-text" class="text-yellow-200 mt-2 text-sm md:text-base">Selamat Datang di Jurnal Ramadhan Digital</p>
+     <div class="mt-3 flex items-center justify-center gap-3"><span id="user-info" class="text-purple-200 text-sm">👤 User</span> <button onclick="handleLogout()" class="bg-red-600 hover:bg-red-700 text-white px-3 py-1 rounded-full text-xs font-semibold transition-all">🚪 Logout</button>
+     </div>
+    </header><!-- Navigation -->
+    <nav class="relative z-20 px-2 md:px-4 mb-4">
+     <div class="flex flex-wrap justify-center gap-2 md:gap-3 max-w-4xl mx-auto"><button onclick="showPage('home')" class="nav-item active px-3 py-2 md:px-4 md:py-2 rounded-full bg-white/10 text-xs md:text-sm font-semibold transition-all" data-page="home"> 🏠 Beranda </button> <button onclick="showPage('puasa')" class="nav-item px-3 py-2 md:px-4 md:py-2 rounded-full bg-white/10 text-xs md:text-sm font-semibold transition-all" data-page="puasa"> 📖 Ilmu Puasa </button> <button onclick="showPage('amalan')" class="nav-item px-3 py-2 md:px-4 md:py-2 rounded-full bg-white/10 text-xs md:text-sm font-semibold transition-all" data-page="amalan"> ✨ Amalan Harian </button> <button onclick="showPage('tips')" class="nav-item px-3 py-2 md:px-4 md:py-2 rounded-full bg-white/10 text-xs md:text-sm font-semibold transition-all" data-page="tips"> 📚 Tips Khatam </button> <button onclick="showPage('waktu')" class="nav-item px-3 py-2 md:px-4 md:py-2 rounded-full bg-white/10 text-xs md:text-sm font-semibold transition-all" data-page="waktu"> 🕌 Waktu Sholat </button> <button onclick="showPage('doa')" class="nav-item px-3 py-2 md:px-4 md:py-2 rounded-full bg-white/10 text-xs md:text-sm font-semibold transition-all" data-page="doa"> 🤲 Doa-Doa </button>
+     </div>
+    </nav><!-- Main Content Container -->
+    <main class="relative z-20 px-4 pb-8 max-w-4xl mx-auto"><!-- HOME PAGE -->
+     <div id="page-home" class="page-content active">
+      <div class="gradient-card rounded-3xl p-6 md:p-8 border border-white/20 shadow-2xl">
+       <div class="text-center mb-6">
+        <div class="text-6xl mb-4 animate-float">
+         🌙
+        </div>
+        <h2 class="text-2xl md:text-3xl font-bold text-yellow-300 mb-2">Ramadhan Mubarak!</h2>
+        <p class="text-purple-200">Bulan Penuh Berkah &amp; Ampunan</p>
+       </div>
+       <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
+        <div class="bg-gradient-to-br from-pink-500/30 to-purple-500/30 rounded-2xl p-4 text-center border border-pink-300/30">
+         <div class="text-3xl mb-2">
+          📖
+         </div>
+         <p class="text-sm font-semibold text-pink-200">Ilmu Puasa</p>
+        </div>
+        <div class="bg-gradient-to-br from-green-500/30 to-teal-500/30 rounded-2xl p-4 text-center border border-green-300/30">
+         <div class="text-3xl mb-2">
+          ✨
+         </div>
+         <p class="text-sm font-semibold text-green-200">30 Hari Amalan</p>
+        </div>
+        <div class="bg-gradient-to-br from-orange-500/30 to-yellow-500/30 rounded-2xl p-4 text-center border border-orange-300/30">
+         <div class="text-3xl mb-2">
+          📚
+         </div>
+         <p class="text-sm font-semibold text-orange-200">Tips Khatam</p>
+        </div>
+        <div class="bg-gradient-to-br from-blue-500/30 to-cyan-500/30 rounded-2xl p-4 text-center border border-blue-300/30">
+         <div class="text-3xl mb-2">
+          🕌
+         </div>
+         <p class="text-sm font-semibold text-blue-200">Waktu Sholat</p>
+        </div>
+       </div>
+       <div class="bg-yellow-500/20 rounded-2xl p-4 border border-yellow-400/30">
+        <p class="text-center text-yellow-200 italic text-sm md:text-base">"شَهْرُ رَمَضَانَ الَّذِي أُنزِلَ فِيهِ الْقُرْآنُ"<br><span class="text-xs text-yellow-300">"Bulan Ramadhan adalah bulan yang di dalamnya diturunkan Al-Qur'an" (QS. Al-Baqarah: 185)</span></p>
+       </div>
+      </div><!-- Motivational Quote -->
+      <div class="mt-4 gradient-card rounded-2xl p-4 border border-white/20 text-center">
+       <p class="text-yellow-300 font-semibold">💫 Quote Hari Ini</p>
+       <p class="text-purple-200 text-sm mt-2 italic" id="daily-quote-home">"Ramadhan datang kepadamu, bulan berkah di mana Allah menurunkan rahmat-Nya, menghapus dosa-dosa, dan mengabulkan doa."</p>
+      </div>
+     </div><!-- PUASA PAGE -->
+     <div id="page-puasa" class="page-content">
+      <div class="space-y-4"><!-- Tab Navigation for Puasa -->
+       <div class="flex flex-wrap gap-2 justify-center mb-4"><button onclick="showPuasaTab('definisi')" class="puasa-tab active px-4 py-2 rounded-full bg-yellow-500/30 text-sm font-semibold border border-yellow-400/50" data-tab="definisi">📝 Definisi &amp; Hukum</button> <button onclick="showPuasaTab('rukun')" class="puasa-tab px-4 py-2 rounded-full bg-white/10 text-sm font-semibold border border-white/20" data-tab="rukun">⭐ Rukun &amp; Syarat</button> <button onclick="showPuasaTab('sunnah')" class="puasa-tab px-4 py-2 rounded-full bg-white/10 text-sm font-semibold border border-white/20" data-tab="sunnah">🌟 Sunnah Puasa</button> <button onclick="showPuasaTab('niat')" class="puasa-tab px-4 py-2 rounded-full bg-white/10 text-sm font-semibold border border-white/20" data-tab="niat">🤲 Niat &amp; Doa</button> <button onclick="showPuasaTab('berbuka')" class="puasa-tab px-4 py-2 rounded-full bg-white/10 text-sm font-semibold border border-white/20" data-tab="berbuka">🍽️ Tata Cara Berbuka</button> <button onclick="showPuasaTab('rukhsah')" class="puasa-tab px-4 py-2 rounded-full bg-white/10 text-sm font-semibold border border-white/20" data-tab="rukhsah">📋 Rukhsah &amp; Kafarat</button> <button onclick="showPuasaTab('keutamaan')" class="puasa-tab px-4 py-2 rounded-full bg-white/10 text-sm font-semibold border border-white/20" data-tab="keutamaan">🏆 Keutamaan</button>
+       </div><!-- Definisi & Hukum -->
+       <div id="tab-definisi" class="puasa-content active gradient-card rounded-3xl p-6 border border-white/20">
+        <h3 class="text-xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-2xl">📝</span> Pengertian &amp; Hukum Puasa</h3>
+        <div class="space-y-4">
+         <div class="bg-purple-500/20 rounded-xl p-4 border border-purple-300/30">
+          <h4 class="font-bold text-purple-300 mb-2">🔍 Pengertian Puasa</h4>
+          <p class="text-purple-100 text-sm">Puasa dalam bahasa Arab disebut <span class="text-yellow-300 font-semibold">"Ash-Shiyam"</span> yang berarti menahan diri. Secara istilah syar'i, puasa adalah <span class="text-yellow-300">menahan diri dari makan, minum, dan segala yang membatalkan puasa</span> dari terbit fajar hingga terbenam matahari dengan niat ibadah kepada Allah SWT.</p>
+         </div>
+         <div class="bg-green-500/20 rounded-xl p-4 border border-green-300/30">
+          <h4 class="font-bold text-green-300 mb-2">⚖️ Hukum Puasa Ramadhan</h4>
+          <p class="text-green-100 text-sm mb-2">Puasa Ramadhan hukumnya <span class="text-yellow-300 font-bold">WAJIB</span> bagi setiap muslim yang memenuhi syarat.</p>
+          <div class="bg-black/20 rounded-lg p-3 text-center">
+           <p class="arabic text-lg text-yellow-200">يَا أَيُّهَا الَّذِينَ آمَنُوا كُتِبَ عَلَيْكُمُ الصِّيَامُ</p>
+           <p class="text-xs text-green-200 mt-1">"Wahai orang-orang yang beriman, diwajibkan atas kamu berpuasa..." (QS. Al-Baqarah: 183)</p>
+          </div>
+         </div>
+         <div class="bg-blue-500/20 rounded-xl p-4 border border-blue-300/30">
+          <h4 class="font-bold text-blue-300 mb-2">📅 Waktu Wajib Puasa</h4>
+          <ul class="text-blue-100 text-sm space-y-1">
+           <li>• Dimulai sejak terbit fajar shadiq (waktu Subuh)</li>
+           <li>• Berakhir saat terbenam matahari (waktu Maghrib)</li>
+           <li>• Selama bulan Ramadhan (29 atau 30 hari)</li>
+          </ul>
+         </div>
+        </div>
+       </div><!-- Rukun & Syarat -->
+       <div id="tab-rukun" class="puasa-content gradient-card rounded-3xl p-6 border border-white/20" style="display:none;">
+        <h3 class="text-xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-2xl">⭐</span> Rukun &amp; Syarat Puasa</h3>
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-pink-500/20 rounded-xl p-4 border border-pink-300/30">
+          <h4 class="font-bold text-pink-300 mb-3">🎯 Rukun Puasa</h4>
+          <ol class="text-pink-100 text-sm space-y-2">
+           <li class="flex items-start gap-2"><span class="bg-pink-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0">1</span> <span><strong class="text-yellow-300">Niat</strong> - Berniat di dalam hati untuk berpuasa pada malam hari sebelum fajar</span></li>
+           <li class="flex items-start gap-2"><span class="bg-pink-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs font-bold flex-shrink-0">2</span> <span><strong class="text-yellow-300">Menahan Diri</strong> - Menahan diri dari segala yang membatalkan puasa sejak fajar hingga maghrib</span></li>
+          </ol>
+         </div>
+         <div class="bg-cyan-500/20 rounded-xl p-4 border border-cyan-300/30">
+          <h4 class="font-bold text-cyan-300 mb-3">📋 Syarat Wajib Puasa</h4>
+          <ol class="text-cyan-100 text-sm space-y-1">
+           <li>✓ Islam (beragama Islam)</li>
+           <li>✓ Baligh (sudah dewasa)</li>
+           <li>✓ Berakal (tidak gila)</li>
+           <li>✓ Mampu berpuasa</li>
+           <li>✓ Mukim (tidak dalam perjalanan jauh)</li>
+          </ol>
+         </div>
+         <div class="bg-orange-500/20 rounded-xl p-4 border border-orange-300/30 md:col-span-2">
+          <h4 class="font-bold text-orange-300 mb-3">✅ Syarat Sah Puasa</h4>
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm text-orange-100">
+           <div class="bg-black/20 rounded-lg p-2 text-center">
+            🕌 Islam
+           </div>
+           <div class="bg-black/20 rounded-lg p-2 text-center">
+            🧠 Berakal
+           </div>
+           <div class="bg-black/20 rounded-lg p-2 text-center">
+            🩸 Suci dari haidh/nifas
+           </div>
+           <div class="bg-black/20 rounded-lg p-2 text-center">
+            ⏰ Pada waktu yang dibolehkan
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Sunnah Puasa -->
+       <div id="tab-sunnah" class="puasa-content gradient-card rounded-3xl p-6 border border-white/20" style="display:none;">
+        <h3 class="text-xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-2xl">🌟</span> Sunnah-Sunnah Puasa</h3>
+        <div class="grid md:grid-cols-2 gap-3">
+         <div class="bg-gradient-to-br from-emerald-500/30 to-green-600/30 rounded-xl p-4 border border-emerald-300/30 transform hover:scale-105 transition-all">
+          <div class="flex items-center gap-3"><span class="text-3xl">🍽️</span>
+           <div>
+            <h4 class="font-bold text-emerald-300">Sahur</h4>
+            <p class="text-xs text-emerald-100">Makan sahur di akhir malam sebelum fajar</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-amber-500/30 to-orange-600/30 rounded-xl p-4 border border-amber-300/30 transform hover:scale-105 transition-all">
+          <div class="flex items-center gap-3"><span class="text-3xl">⏰</span>
+           <div>
+            <h4 class="font-bold text-amber-300">Mengakhirkan Sahur</h4>
+            <p class="text-xs text-amber-100">Sahur di waktu mendekati fajar</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-rose-500/30 to-pink-600/30 rounded-xl p-4 border border-rose-300/30 transform hover:scale-105 transition-all">
+          <div class="flex items-center gap-3"><span class="text-3xl">🌅</span>
+           <div>
+            <h4 class="font-bold text-rose-300">Menyegerakan Berbuka</h4>
+            <p class="text-xs text-rose-100">Berbuka segera saat matahari terbenam</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-violet-500/30 to-purple-600/30 rounded-xl p-4 border border-violet-300/30 transform hover:scale-105 transition-all">
+          <div class="flex items-center gap-3"><span class="text-3xl">🥤</span>
+           <div>
+            <h4 class="font-bold text-violet-300">Berbuka dengan Kurma</h4>
+            <p class="text-xs text-violet-100">Berbuka dengan kurma atau air</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-sky-500/30 to-blue-600/30 rounded-xl p-4 border border-sky-300/30 transform hover:scale-105 transition-all">
+          <div class="flex items-center gap-3"><span class="text-3xl">🤲</span>
+           <div>
+            <h4 class="font-bold text-sky-300">Berdoa Saat Berbuka</h4>
+            <p class="text-xs text-sky-100">Membaca doa berbuka puasa</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-teal-500/30 to-cyan-600/30 rounded-xl p-4 border border-teal-300/30 transform hover:scale-105 transition-all">
+          <div class="flex items-center gap-3"><span class="text-3xl">😊</span>
+           <div>
+            <h4 class="font-bold text-teal-300">Menjaga Lisan</h4>
+            <p class="text-xs text-teal-100">Menahan diri dari perkataan buruk</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-lime-500/30 to-green-600/30 rounded-xl p-4 border border-lime-300/30 transform hover:scale-105 transition-all">
+          <div class="flex items-center gap-3"><span class="text-3xl">📖</span>
+           <div>
+            <h4 class="font-bold text-lime-300">Memperbanyak Ibadah</h4>
+            <p class="text-xs text-lime-100">Tilawah, dzikir, sedekah, tarawih</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-fuchsia-500/30 to-pink-600/30 rounded-xl p-4 border border-fuchsia-300/30 transform hover:scale-105 transition-all">
+          <div class="flex items-center gap-3"><span class="text-3xl">🍲</span>
+           <div>
+            <h4 class="font-bold text-fuchsia-300">Memberi Makan Berbuka</h4>
+            <p class="text-xs text-fuchsia-100">Memberikan makanan untuk berbuka</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Niat & Doa -->
+       <div id="tab-niat" class="puasa-content gradient-card rounded-3xl p-6 border border-white/20" style="display:none;">
+        <h3 class="text-xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-2xl">🤲</span> Niat Puasa &amp; Berbuka</h3>
+        <div class="space-y-4">
+         <div class="bg-gradient-to-br from-indigo-500/30 to-purple-500/30 rounded-xl p-5 border border-indigo-300/30">
+          <h4 class="font-bold text-indigo-300 mb-3 text-center">🌙 Niat Puasa Ramadhan</h4>
+          <div class="bg-black/30 rounded-xl p-4 text-center">
+           <p class="arabic text-2xl text-yellow-200 leading-relaxed mb-3">نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هٰذِهِ السَّنَةِ لِلهِ تَعَالَى</p>
+           <p class="text-indigo-200 text-sm italic mb-2">Nawaitu shauma ghadin 'an adaa'i fardhi syahri ramadhaana haadzihis sanati lillaahi ta'aalaa</p>
+           <p class="text-indigo-100 text-xs bg-indigo-500/30 rounded-lg p-2">"Aku berniat puasa esok hari untuk menunaikan fardhu bulan Ramadhan tahun ini karena Allah Ta'ala"</p>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-amber-500/30 to-orange-500/30 rounded-xl p-5 border border-amber-300/30">
+          <h4 class="font-bold text-amber-300 mb-3 text-center">🌅 Doa Berbuka Puasa</h4>
+          <div class="bg-black/30 rounded-xl p-4 text-center">
+           <p class="arabic text-2xl text-yellow-200 leading-relaxed mb-3">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللهُ</p>
+           <p class="text-amber-200 text-sm italic mb-2">Dzahabaz zhama'u wabtallatil 'uruuqu wa tsabatal ajru insyaa Allah</p>
+           <p class="text-amber-100 text-xs bg-amber-500/30 rounded-lg p-2">"Telah hilang rasa haus, dan urat-urat telah basah serta pahala tetap, insya Allah"</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Tata Cara Berbuka -->
+       <div id="tab-berbuka" class="puasa-content gradient-card rounded-3xl p-6 border border-white/20" style="display:none;">
+        <h3 class="text-xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-2xl">🍽️</span> Tata Cara Berbuka Sesuai Sunnah</h3>
+        <div class="space-y-3">
+         <div class="flex items-start gap-4 bg-gradient-to-r from-orange-500/20 to-amber-500/20 rounded-xl p-4 border border-orange-300/30">
+          <div class="bg-orange-500 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg flex-shrink-0">
+           1
+          </div>
+          <div>
+           <h4 class="font-bold text-orange-300">Menyegerakan Berbuka</h4>
+           <p class="text-orange-100 text-sm">Berbuka segera setelah matahari terbenam. Rasulullah ﷺ bersabda: "Manusia senantiasa dalam kebaikan selama mereka menyegerakan berbuka." (HR. Bukhari &amp; Muslim)</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 bg-gradient-to-r from-yellow-500/20 to-amber-500/20 rounded-xl p-4 border border-yellow-300/30">
+          <div class="bg-yellow-500 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg flex-shrink-0">
+           2
+          </div>
+          <div>
+           <h4 class="font-bold text-yellow-300">Berbuka dengan Kurma atau Air</h4>
+           <p class="text-yellow-100 text-sm">Diutamakan berbuka dengan ruthab (kurma basah), jika tidak ada maka dengan tamr (kurma kering), jika tidak ada maka dengan air putih.</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-xl p-4 border border-green-300/30">
+          <div class="bg-green-500 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg flex-shrink-0">
+           3
+          </div>
+          <div>
+           <h4 class="font-bold text-green-300">Membaca Doa Berbuka</h4>
+           <p class="text-green-100 text-sm">Membaca doa: "Dzahabaz zhama'u wabtallatil 'uruuqu wa tsabatal ajru insyaa Allah"</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl p-4 border border-blue-300/30">
+          <div class="bg-blue-500 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg flex-shrink-0">
+           4
+          </div>
+          <div>
+           <h4 class="font-bold text-blue-300">Berdoa Sebelum Berbuka</h4>
+           <p class="text-blue-100 text-sm">Memperbanyak doa sebelum berbuka karena doa orang yang berpuasa ketika berbuka tidak ditolak.</p>
+          </div>
+         </div>
+         <div class="flex items-start gap-4 bg-gradient-to-r from-purple-500/20 to-violet-500/20 rounded-xl p-4 border border-purple-300/30">
+          <div class="bg-purple-500 text-white rounded-full w-10 h-10 flex items-center justify-center font-bold text-lg flex-shrink-0">
+           5
+          </div>
+          <div>
+           <h4 class="font-bold text-purple-300">Makan Secukupnya</h4>
+           <p class="text-purple-100 text-sm">Tidak berlebihan dalam makan agar tetap semangat beribadah sholat Maghrib dan Tarawih.</p>
+          </div>
+         </div>
+        </div>
+       </div><!-- Rukhsah & Kafarat -->
+       <div id="tab-rukhsah" class="puasa-content gradient-card rounded-3xl p-6 border border-white/20" style="display:none;">
+        <h3 class="text-xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-2xl">📋</span> Rukhsah &amp; Kafarat Puasa</h3>
+        <div class="space-y-4">
+         <div class="bg-gradient-to-br from-teal-500/30 to-cyan-500/30 rounded-xl p-4 border border-teal-300/30">
+          <h4 class="font-bold text-teal-300 mb-3">👥 Yang Boleh Tidak Berpuasa (Rukhsah)</h4>
+          <div class="grid grid-cols-2 gap-2 text-sm">
+           <div class="bg-black/20 rounded-lg p-3 text-teal-100">
+            <span class="text-lg">🤒</span> Orang sakit yang membahayakan
+           </div>
+           <div class="bg-black/20 rounded-lg p-3 text-teal-100">
+            <span class="text-lg">🚗</span> Musafir (perjalanan jauh)
+           </div>
+           <div class="bg-black/20 rounded-lg p-3 text-teal-100">
+            <span class="text-lg">🤰</span> Ibu hamil yang khawatir
+           </div>
+           <div class="bg-black/20 rounded-lg p-3 text-teal-100">
+            <span class="text-lg">🤱</span> Ibu menyusui yang khawatir
+           </div>
+           <div class="bg-black/20 rounded-lg p-3 text-teal-100">
+            <span class="text-lg">👴</span> Lansia yang tidak mampu
+           </div>
+           <div class="bg-black/20 rounded-lg p-3 text-teal-100">
+            <span class="text-lg">🩸</span> Wanita haidh/nifas
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-rose-500/30 to-pink-500/30 rounded-xl p-4 border border-rose-300/30">
+          <h4 class="font-bold text-rose-300 mb-3">⚖️ Kafarat (Denda) Puasa</h4>
+          <div class="space-y-2 text-sm">
+           <div class="bg-black/20 rounded-lg p-3 text-rose-100">
+            <p class="font-semibold text-rose-300">1. Qadha (Mengganti)</p>
+            <p>Wajib mengganti puasa di hari lain bagi yang meninggalkan puasa dengan uzur (sakit, haidh, musafir, dll)</p>
+           </div>
+           <div class="bg-black/20 rounded-lg p-3 text-rose-100">
+            <p class="font-semibold text-rose-300">2. Fidyah</p>
+            <p>Memberi makan 1 orang miskin untuk setiap hari bagi yang tidak mampu berpuasa selamanya (lansia, sakit permanen)</p>
+           </div>
+           <div class="bg-black/20 rounded-lg p-3 text-rose-100">
+            <p class="font-semibold text-rose-300">3. Kafarat Berat</p>
+            <p>Bagi yang membatalkan puasa dengan sengaja (jima'): Memerdekakan budak, atau puasa 2 bulan berturut-turut, atau memberi makan 60 orang miskin</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div><!-- Keutamaan -->
+       <div id="tab-keutamaan" class="puasa-content gradient-card rounded-3xl p-6 border border-white/20" style="display:none;">
+        <h3 class="text-xl font-bold text-yellow-300 mb-4 flex items-center gap-2"><span class="text-2xl">🏆</span> Keutamaan Berpuasa</h3>
+        <div class="grid gap-3">
+         <div class="bg-gradient-to-r from-yellow-500/30 to-amber-500/30 rounded-xl p-4 border border-yellow-300/30 transform hover:scale-102 transition-all">
+          <div class="flex items-start gap-3"><span class="text-3xl">🚪</span>
+           <div>
+            <h4 class="font-bold text-yellow-300">Pintu Ar-Rayyan</h4>
+            <p class="text-yellow-100 text-sm">Di surga ada pintu bernama Ar-Rayyan yang hanya dimasuki oleh orang-orang yang berpuasa.</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-r from-green-500/30 to-emerald-500/30 rounded-xl p-4 border border-green-300/30 transform hover:scale-102 transition-all">
+          <div class="flex items-start gap-3"><span class="text-3xl">🛡️</span>
+           <div>
+            <h4 class="font-bold text-green-300">Perisai dari Api Neraka</h4>
+            <p class="text-green-100 text-sm">Puasa adalah perisai yang melindungi dari api neraka sebagaimana perisai melindungi dari peperangan.</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-r from-blue-500/30 to-cyan-500/30 rounded-xl p-4 border border-blue-300/30 transform hover:scale-102 transition-all">
+          <div class="flex items-start gap-3"><span class="text-3xl">🎁</span>
+           <div>
+            <h4 class="font-bold text-blue-300">Pahala Tanpa Batas</h4>
+            <p class="text-blue-100 text-sm">Allah berfirman (hadits qudsi): "Puasa itu untuk-Ku dan Aku sendiri yang akan membalasnya." Pahalanya tidak terhitung!</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-r from-purple-500/30 to-violet-500/30 rounded-xl p-4 border border-purple-300/30 transform hover:scale-102 transition-all">
+          <div class="flex items-start gap-3"><span class="text-3xl">✨</span>
+           <div>
+            <h4 class="font-bold text-purple-300">Pengampunan Dosa</h4>
+            <p class="text-purple-100 text-sm">"Barangsiapa berpuasa Ramadhan karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu." (HR. Bukhari &amp; Muslim)</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-r from-pink-500/30 to-rose-500/30 rounded-xl p-4 border border-pink-300/30 transform hover:scale-102 transition-all">
+          <div class="flex items-start gap-3"><span class="text-3xl">😊</span>
+           <div>
+            <h4 class="font-bold text-pink-300">Dua Kebahagiaan</h4>
+            <p class="text-pink-100 text-sm">Orang yang berpuasa memiliki dua kebahagiaan: kebahagiaan saat berbuka dan kebahagiaan saat bertemu Allah.</p>
+           </div>
+          </div>
+         </div>
+         <div class="bg-gradient-to-r from-indigo-500/30 to-blue-500/30 rounded-xl p-4 border border-indigo-300/30 transform hover:scale-102 transition-all">
+          <div class="flex items-start gap-3"><span class="text-3xl">🤲</span>
+           <div>
+            <h4 class="font-bold text-indigo-300">Doa yang Mustajab</h4>
+            <p class="text-indigo-100 text-sm">Doa orang yang berpuasa tidak ditolak, terutama saat berbuka puasa.</p>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Quote Puasa -->
+      <div class="mt-4 gradient-card rounded-2xl p-4 border border-white/20 text-center">
+       <p class="text-yellow-300 font-semibold">💫 Quote Motivasi</p>
+       <p class="text-purple-200 text-sm mt-2 italic">"Puasa bukan hanya menahan lapar dan haus, tapi melatih jiwa untuk mengendalikan hawa nafsu dan mendekatkan diri kepada Allah."</p>
+      </div>
+     </div><!-- AMALAN HARIAN PAGE -->
+     <div id="page-amalan" class="page-content">
+      <div class="gradient-card rounded-3xl p-6 border border-white/20">
+       <h3 class="text-xl font-bold text-yellow-300 mb-4 text-center flex items-center justify-center gap-2"><span class="text-2xl">✨</span> Amalan Ibadah Harian Ramadhan</h3><!-- Day Selector -->
+       <div class="mb-4"><label class="text-purple-200 text-sm block mb-2">Pilih Hari Ramadhan:</label>
+        <div class="flex flex-wrap gap-2 justify-center max-h-32 overflow-y-auto p-2 bg-black/20 rounded-xl">
+         <div id="day-buttons" class="flex flex-wrap gap-2 justify-center"></div>
+        </div>
+       </div><!-- Current Day Display -->
+       <div class="text-center mb-4"><span class="bg-gradient-to-r from-yellow-500 to-orange-500 text-white px-6 py-2 rounded-full font-bold text-lg shadow-lg" id="current-day-display"> Hari ke-1 </span>
+       </div><!-- Amalan Checklist -->
+       <div class="space-y-3" id="amalan-checklist"><!-- Sholat Section -->
+        <div class="bg-gradient-to-r from-blue-500/20 to-cyan-500/20 rounded-xl p-4 border border-blue-300/30">
+         <h4 class="font-bold text-blue-300 mb-3 flex items-center gap-2"><span class="text-xl">🕌</span> Sholat Wajib &amp; Sunnah</h4>
+         <div class="grid grid-cols-2 md:grid-cols-3 gap-2"><label class="flex items-center gap-2 bg-black/20 rounded-lg p-2 cursor-pointer hover:bg-black/30 transition-all"> <input type="checkbox" id="sholat-subuh" class="w-5 h-5 rounded accent-blue-500"> <span class="text-sm text-blue-100">Subuh</span> </label> <label class="flex items-center gap-2 bg-black/20 rounded-lg p-2 cursor-pointer hover:bg-black/30 transition-all"> <input type="checkbox" id="sholat-dzuhur" class="w-5 h-5 rounded accent-blue-500"> <span class="text-sm text-blue-100">Dzuhur</span> </label> <label class="flex items-center gap-2 bg-black/20 rounded-lg p-2 cursor-pointer hover:bg-black/30 transition-all"> <input type="checkbox" id="sholat-ashar" class="w-5 h-5 rounded accent-blue-500"> <span class="text-sm text-blue-100">Ashar</span> </label> <label class="flex items-center gap-2 bg-black/20 rounded-lg p-2 cursor-pointer hover:bg-black/30 transition-all"> <input type="checkbox" id="sholat-maghrib" class="w-5 h-5 rounded accent-blue-500"> <span class="text-sm text-blue-100">Maghrib</span> </label> <label class="flex items-center gap-2 bg-black/20 rounded-lg p-2 cursor-pointer hover:bg-black/30 transition-all"> <input type="checkbox" id="sholat-isya" class="w-5 h-5 rounded accent-blue-500"> <span class="text-sm text-blue-100">Isya</span> </label> <label class="flex items-center gap-2 bg-black/20 rounded-lg p-2 cursor-pointer hover:bg-black/30 transition-all"> <input type="checkbox" id="sholat-tarawih" class="w-5 h-5 rounded accent-blue-500"> <span class="text-sm text-blue-100">Tarawih</span> </label>
+         </div>
+        </div><!-- Other Amalan -->
+        <div class="bg-gradient-to-r from-green-500/20 to-emerald-500/20 rounded-xl p-4 border border-green-300/30">
+         <h4 class="font-bold text-green-300 mb-3 flex items-center gap-2"><span class="text-xl">💝</span> Amalan Lainnya</h4>
+         <div class="grid grid-cols-2 gap-2"><label class="flex items-center gap-2 bg-black/20 rounded-lg p-2 cursor-pointer hover:bg-black/30 transition-all"> <input type="checkbox" id="infaq" class="w-5 h-5 rounded accent-green-500"> <span class="text-sm text-green-100">💰 Infaq/Sedekah</span> </label> <label class="flex items-center gap-2 bg-black/20 rounded-lg p-2 cursor-pointer hover:bg-black/30 transition-all"> <input type="checkbox" id="dzikir" class="w-5 h-5 rounded accent-green-500"> <span class="text-sm text-green-100">📿 Dzikir</span> </label>
+         </div>
+        </div><!-- Tilawah -->
+        <div class="bg-gradient-to-r from-purple-500/20 to-violet-500/20 rounded-xl p-4 border border-purple-300/30">
+         <h4 class="font-bold text-purple-300 mb-3 flex items-center gap-2"><span class="text-xl">📖</span> Tilawah Al-Qur'an</h4>
+         <div class="flex items-center gap-4"><label class="text-purple-200 text-sm">Jumlah Halaman:</label>
+          <div class="flex items-center gap-2"><button onclick="adjustTilawah(-1)" class="bg-purple-600 hover:bg-purple-700 text-white w-8 h-8 rounded-full font-bold transition-all">-</button> <input type="number" id="tilawah-pages" value="0" min="0" max="50" class="w-16 text-center bg-black/30 border border-purple-400/50 rounded-lg py-1 text-purple-100"> <button onclick="adjustTilawah(1)" class="bg-purple-600 hover:bg-purple-700 text-white w-8 h-8 rounded-full font-bold transition-all">+</button>
+          </div><span class="text-purple-200 text-sm">halaman</span>
+         </div>
+        </div><!-- Save Button --> <button onclick="saveAmalan()" id="save-amalan-btn" class="w-full gradient-btn text-gray-900 font-bold py-3 rounded-xl hover:opacity-90 transition-all transform hover:scale-105 shadow-lg"> 💾 Simpan Amalan Hari Ini </button>
+       </div><!-- Progress Summary -->
+       <div class="mt-4 bg-black/30 rounded-xl p-4">
+        <h4 class="font-bold text-yellow-300 mb-3 text-center">📊 Progress Ramadhan</h4>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-3" id="progress-summary">
+         <div class="bg-blue-500/30 rounded-lg p-3 text-center">
+          <div class="text-2xl font-bold text-blue-300" id="total-sholat">
+           0
+          </div>
+          <div class="text-xs text-blue-200">
+           Total Sholat
+          </div>
+         </div>
+         <div class="bg-green-500/30 rounded-lg p-3 text-center">
+          <div class="text-2xl font-bold text-green-300" id="total-infaq">
+           0
+          </div>
+          <div class="text-xs text-green-200">
+           Hari Infaq
+          </div>
+         </div>
+         <div class="bg-purple-500/30 rounded-lg p-3 text-center">
+          <div class="text-2xl font-bold text-purple-300" id="total-tilawah">
+           0
+          </div>
+          <div class="text-xs text-purple-200">
+           Total Halaman
+          </div>
+         </div>
+         <div class="bg-pink-500/30 rounded-lg p-3 text-center">
+          <div class="text-2xl font-bold text-pink-300" id="total-days">
+           0
+          </div>
+          <div class="text-xs text-pink-200">
+           Hari Tercatat
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Quote Amalan -->
+      <div class="mt-4 gradient-card rounded-2xl p-4 border border-white/20 text-center">
+       <p class="text-yellow-300 font-semibold">💫 Quote Motivasi</p>
+       <p class="text-purple-200 text-sm mt-2 italic" id="amalan-quote">"Sebaik-baik amalan adalah yang konsisten meskipun sedikit." (HR. Bukhari &amp; Muslim)</p>
+      </div>
+     </div><!-- TIPS KHATAM PAGE -->
+     <div id="page-tips" class="page-content">
+      <div class="gradient-card rounded-3xl p-6 border border-white/20">
+       <h3 class="text-xl font-bold text-yellow-300 mb-4 text-center flex items-center justify-center gap-2"><span class="text-2xl">📚</span> Tips Khatam Al-Qur'an di Ramadhan</h3>
+       <div class="space-y-4"><!-- Khatam Options -->
+        <div class="grid md:grid-cols-2 gap-4">
+         <div class="bg-gradient-to-br from-emerald-500/30 to-green-600/30 rounded-xl p-4 border border-emerald-300/30">
+          <div class="text-center mb-3"><span class="text-4xl">🥇</span>
+           <h4 class="font-bold text-emerald-300 text-lg">1x Khatam</h4>
+           <p class="text-emerald-200 text-xs">(Pemula)</p>
+          </div>
+          <div class="bg-black/30 rounded-lg p-3 text-sm text-emerald-100">
+           <p class="font-semibold text-emerald-300 mb-2">Target: 1 Juz/hari</p>
+           <ul class="space-y-1 text-xs">
+            <li>• Ba'da Subuh: ½ juz</li>
+            <li>• Ba'da Maghrib: ½ juz</li>
+            <li>• Total: 30 juz dalam 30 hari</li>
+           </ul>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-blue-500/30 to-cyan-600/30 rounded-xl p-4 border border-blue-300/30">
+          <div class="text-center mb-3"><span class="text-4xl">🥈</span>
+           <h4 class="font-bold text-blue-300 text-lg">2x Khatam</h4>
+           <p class="text-blue-200 text-xs">(Menengah)</p>
+          </div>
+          <div class="bg-black/30 rounded-lg p-3 text-sm text-blue-100">
+           <p class="font-semibold text-blue-300 mb-2">Target: 2 Juz/hari</p>
+           <ul class="space-y-1 text-xs">
+            <li>• Ba'da Subuh: 1 juz</li>
+            <li>• Ba'da Dzuhur: ½ juz</li>
+            <li>• Ba'da Maghrib: ½ juz</li>
+           </ul>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-purple-500/30 to-violet-600/30 rounded-xl p-4 border border-purple-300/30">
+          <div class="text-center mb-3"><span class="text-4xl">🥉</span>
+           <h4 class="font-bold text-purple-300 text-lg">3x Khatam</h4>
+           <p class="text-purple-200 text-xs">(Lanjutan)</p>
+          </div>
+          <div class="bg-black/30 rounded-lg p-3 text-sm text-purple-100">
+           <p class="font-semibold text-purple-300 mb-2">Target: 3 Juz/hari</p>
+           <ul class="space-y-1 text-xs">
+            <li>• Ba'da Subuh: 1 juz</li>
+            <li>• Ba'da Dzuhur: 1 juz</li>
+            <li>• Ba'da Maghrib: 1 juz</li>
+           </ul>
+          </div>
+         </div>
+         <div class="bg-gradient-to-br from-amber-500/30 to-orange-600/30 rounded-xl p-4 border border-amber-300/30">
+          <div class="text-center mb-3"><span class="text-4xl">🏆</span>
+           <h4 class="font-bold text-amber-300 text-lg">5x Khatam</h4>
+           <p class="text-amber-200 text-xs">(Expert)</p>
+          </div>
+          <div class="bg-black/30 rounded-lg p-3 text-sm text-amber-100">
+           <p class="font-semibold text-amber-300 mb-2">Target: 5 Juz/hari</p>
+           <ul class="space-y-1 text-xs">
+            <li>• Ba'da Subuh: 1.5 juz</li>
+            <li>• Ba'da Dzuhur: 1.5 juz</li>
+            <li>• Ba'da Ashar: 1 juz</li>
+            <li>• Ba'da Maghrib: 1 juz</li>
+           </ul>
+          </div>
+         </div>
+        </div><!-- Tips Section -->
+        <div class="bg-gradient-to-br from-pink-500/20 to-rose-500/20 rounded-xl p-4 border border-pink-300/30">
+         <h4 class="font-bold text-pink-300 mb-3 flex items-center gap-2"><span class="text-xl">💡</span> Tips Sukses Khatam</h4>
+         <div class="grid md:grid-cols-2 gap-3 text-sm">
+          <div class="flex items-start gap-2 bg-black/20 rounded-lg p-3"><span class="text-lg">⏰</span>
+           <p class="text-pink-100">Konsisten dengan waktu membaca setiap hari</p>
+          </div>
+          <div class="flex items-start gap-2 bg-black/20 rounded-lg p-3"><span class="text-lg">📍</span>
+           <p class="text-pink-100">Gunakan bookmark untuk menandai progress</p>
+          </div>
+          <div class="flex items-start gap-2 bg-black/20 rounded-lg p-3"><span class="text-lg">🎧</span>
+           <p class="text-pink-100">Dengarkan murottal saat aktivitas ringan</p>
+          </div>
+          <div class="flex items-start gap-2 bg-black/20 rounded-lg p-3"><span class="text-lg">👥</span>
+           <p class="text-pink-100">Ajak keluarga/teman untuk saling mengingatkan</p>
+          </div>
+          <div class="flex items-start gap-2 bg-black/20 rounded-lg p-3"><span class="text-lg">🤲</span>
+           <p class="text-pink-100">Berdoa agar dimudahkan dalam tilawah</p>
+          </div>
+          <div class="flex items-start gap-2 bg-black/20 rounded-lg p-3"><span class="text-lg">📖</span>
+           <p class="text-pink-100">Pahami makna ayat yang dibaca</p>
+          </div>
+         </div>
+        </div><!-- Calculator -->
+        <div class="bg-gradient-to-br from-indigo-500/20 to-blue-500/20 rounded-xl p-4 border border-indigo-300/30">
+         <h4 class="font-bold text-indigo-300 mb-3 flex items-center gap-2"><span class="text-xl">🧮</span> Kalkulator Target Khatam</h4>
+         <div class="grid md:grid-cols-3 gap-3">
+          <div><label class="text-indigo-200 text-sm block mb-1">Target Khatam:</label> <select id="target-khatam" onchange="calculateTarget()" class="w-full bg-black/30 border border-indigo-400/50 rounded-lg py-2 px-3 text-indigo-100"> <option value="1">1x Khatam</option> <option value="2">2x Khatam</option> <option value="3">3x Khatam</option> <option value="4">4x Khatam</option> <option value="5">5x Khatam</option> </select>
+          </div>
+          <div><label class="text-indigo-200 text-sm block mb-1">Sisa Hari:</label> <input type="number" id="remaining-days" value="30" min="1" max="30" onchange="calculateTarget()" class="w-full bg-black/30 border border-indigo-400/50 rounded-lg py-2 px-3 text-indigo-100">
+          </div>
+          <div><label class="text-indigo-200 text-sm block mb-1">Target per Hari:</label>
+           <div class="bg-yellow-500/30 rounded-lg py-2 px-3 text-center"><span id="daily-target" class="text-yellow-300 font-bold text-lg">1 Juz</span>
+           </div>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Quote Tips -->
+      <div class="mt-4 gradient-card rounded-2xl p-4 border border-white/20 text-center">
+       <p class="text-yellow-300 font-semibold">💫 Quote Motivasi</p>
+       <p class="text-purple-200 text-sm mt-2 italic">"Bacalah Al-Qur'an, karena ia akan datang pada hari kiamat sebagai pemberi syafaat bagi yang membacanya." (HR. Muslim)</p>
+      </div>
+     </div><!-- WAKTU SHOLAT PAGE -->
+     <div id="page-waktu" class="page-content">
+      <div class="gradient-card rounded-3xl p-6 border border-white/20">
+       <h3 class="text-xl font-bold text-yellow-300 mb-4 text-center flex items-center justify-center gap-2"><span class="text-2xl">🕌</span> Waktu Sholat &amp; Amaliyah Ramadhan</h3><!-- Current Time Display -->
+       <div class="bg-gradient-to-r from-indigo-500/30 to-purple-500/30 rounded-xl p-4 mb-4 text-center border border-indigo-300/30">
+        <p class="text-indigo-200 text-sm">Waktu Saat Ini</p>
+        <p class="text-3xl font-bold text-yellow-300" id="current-time">--:--:--</p>
+        <p class="text-indigo-200 text-sm" id="current-date">--</p>
+       </div><!-- Prayer Times -->
+       <div class="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+        <div class="bg-gradient-to-br from-slate-700/50 to-slate-800/50 rounded-xl p-4 text-center border border-slate-500/30">
+         <div class="text-2xl mb-1">
+          🌙
+         </div>
+         <p class="text-slate-300 text-xs">Imsak</p>
+         <p class="text-xl font-bold text-slate-100" id="time-imsak">04:20</p>
+        </div>
+        <div class="bg-gradient-to-br from-sky-700/50 to-blue-800/50 rounded-xl p-4 text-center border border-sky-500/30">
+         <div class="text-2xl mb-1">
+          🌅
+         </div>
+         <p class="text-sky-300 text-xs">Subuh</p>
+         <p class="text-xl font-bold text-sky-100" id="time-subuh">04:30</p>
+        </div>
+        <div class="bg-gradient-to-br from-amber-600/50 to-orange-700/50 rounded-xl p-4 text-center border border-amber-500/30">
+         <div class="text-2xl mb-1">
+          🌞
+         </div>
+         <p class="text-amber-300 text-xs">Dzuhur</p>
+         <p class="text-xl font-bold text-amber-100" id="time-dzuhur">12:05</p>
+        </div>
+        <div class="bg-gradient-to-br from-orange-600/50 to-red-700/50 rounded-xl p-4 text-center border border-orange-500/30">
+         <div class="text-2xl mb-1">
+          ☀️
+         </div>
+         <p class="text-orange-300 text-xs">Ashar</p>
+         <p class="text-xl font-bold text-orange-100" id="time-ashar">15:15</p>
+        </div>
+        <div class="bg-gradient-to-br from-rose-600/50 to-pink-700/50 rounded-xl p-4 text-center border border-rose-500/30">
+         <div class="text-2xl mb-1">
+          🌆
+         </div>
+         <p class="text-rose-300 text-xs">Maghrib</p>
+         <p class="text-xl font-bold text-rose-100" id="time-maghrib">18:10</p>
+        </div>
+        <div class="bg-gradient-to-br from-indigo-700/50 to-purple-800/50 rounded-xl p-4 text-center border border-indigo-500/30">
+         <div class="text-2xl mb-1">
+          🌙
+         </div>
+         <p class="text-indigo-300 text-xs">Isya</p>
+         <p class="text-xl font-bold text-indigo-100" id="time-isya">19:20</p>
+        </div>
+       </div><!-- Location Note -->
+       <div class="bg-yellow-500/20 rounded-xl p-3 text-center border border-yellow-400/30">
+        <p class="text-yellow-200 text-xs">⚠️ Waktu sholat di atas adalah estimasi untuk wilayah Indonesia Barat (WIB). Untuk waktu yang akurat, silakan sesuaikan dengan jadwal imsakiyah daerah Anda.</p>
+       </div>
+      </div><!-- Quote Waktu -->
+      <div class="mt-4 gradient-card rounded-2xl p-4 border border-white/20 text-center">
+       <p class="text-yellow-300 font-semibold">💫 Quote Motivasi</p>
+       <p class="text-purple-200 text-sm mt-2 italic">"Sesungguhnya sholat itu adalah kewajiban yang ditentukan waktunya atas orang-orang yang beriman." (QS. An-Nisa: 103)</p>
+      </div>
+     </div><!-- DOA PAGE -->
+     <div id="page-doa" class="page-content">
+      <div class="gradient-card rounded-3xl p-6 border border-white/20">
+       <h3 class="text-xl font-bold text-yellow-300 mb-4 text-center flex items-center justify-center gap-2"><span class="text-2xl">🤲</span> Kumpulan Doa Ramadhan</h3>
+       <div class="space-y-4"><!-- Doa Niat Puasa -->
+        <div class="bg-gradient-to-br from-indigo-500/30 to-purple-500/30 rounded-xl p-5 border border-indigo-300/30">
+         <h4 class="font-bold text-indigo-300 mb-3 flex items-center gap-2"><span class="text-xl">🌙</span> Niat Puasa Ramadhan</h4>
+         <div class="bg-black/30 rounded-xl p-4 text-center">
+          <p class="arabic text-xl md:text-2xl text-yellow-200 leading-loose mb-3">نَوَيْتُ صَوْمَ غَدٍ عَنْ أَدَاءِ فَرْضِ شَهْرِ رَمَضَانَ هٰذِهِ السَّنَةِ لِلهِ تَعَالَى</p>
+          <p class="text-indigo-200 text-sm italic mb-2">Nawaitu shauma ghadin 'an adaa'i fardhi syahri ramadhaana haadzihis sanati lillaahi ta'aalaa</p>
+          <div class="bg-indigo-500/30 rounded-lg p-2 mt-2">
+           <p class="text-indigo-100 text-xs">"Aku berniat puasa esok hari untuk menunaikan fardhu bulan Ramadhan tahun ini karena Allah Ta'ala"</p>
+          </div>
+         </div>
+        </div><!-- Doa Berbuka Puasa -->
+        <div class="bg-gradient-to-br from-amber-500/30 to-orange-500/30 rounded-xl p-5 border border-amber-300/30">
+         <h4 class="font-bold text-amber-300 mb-3 flex items-center gap-2"><span class="text-xl">🌅</span> Doa Berbuka Puasa (Paling Umum)</h4>
+         <div class="bg-black/30 rounded-xl p-4 text-center">
+          <p class="arabic text-xl md:text-2xl text-yellow-200 leading-loose mb-3">ذَهَبَ الظَّمَأُ وَابْتَلَّتِ الْعُرُوقُ، وَثَبَتَ الأَجْرُ إِنْ شَاءَ اللهُ</p>
+          <p class="text-amber-200 text-sm italic mb-2">Dzahabaz zhama'u wabtallatil 'uruuqu wa tsabatal ajru insyaa Allah</p>
+          <div class="bg-amber-500/30 rounded-lg p-2 mt-2">
+           <p class="text-amber-100 text-xs">"Telah hilang rasa haus, dan urat-urat telah basah serta pahala tetap, insya Allah"</p>
+          </div>
+         </div>
+        </div><!-- Doa Lailatul Qadr -->
+        <div class="bg-gradient-to-br from-violet-500/30 to-purple-500/30 rounded-xl p-5 border border-violet-300/30">
+         <h4 class="font-bold text-violet-300 mb-3 flex items-center gap-2"><span class="text-xl">✨</span> Doa Malam Lailatul Qadr</h4>
+         <div class="bg-black/30 rounded-xl p-4 text-center">
+          <p class="arabic text-xl md:text-2xl text-yellow-200 leading-loose mb-3">اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي</p>
+          <p class="text-violet-200 text-sm italic mb-2">Allahumma innaka 'afuwwun tuhibbul 'afwa fa'fu 'anni</p>
+          <div class="bg-violet-500/30 rounded-lg p-2 mt-2">
+           <p class="text-violet-100 text-xs">"Ya Allah, sesungguhnya Engkau Maha Pemaaf, Engkau menyukai maaf, maka maafkanlah aku"</p>
+          </div>
+         </div>
+        </div><!-- Doa Setelah Sholat Tarawih -->
+        <div class="bg-gradient-to-br from-teal-500/30 to-cyan-500/30 rounded-xl p-5 border border-teal-300/30">
+         <h4 class="font-bold text-teal-300 mb-3 flex items-center gap-2"><span class="text-xl">🕌</span> Doa Setelah Sholat Tarawih</h4>
+         <div class="bg-black/30 rounded-xl p-4 text-center">
+          <p class="arabic text-lg md:text-xl text-yellow-200 leading-loose mb-3">اللَّهُمَّ اجْعَلْنَا مِنَ الصَّائِمِينَ الْقَائِمِينَ وَمِنْ عِبَادِكَ الصَّالِحِينَ</p>
+          <p class="text-teal-200 text-sm italic mb-2">Allahummaj'alnaa minash shaa'imiin al qaa'imiin wa min 'ibaadikash shaalihiin</p>
+          <div class="bg-teal-500/30 rounded-lg p-2 mt-2">
+           <p class="text-teal-100 text-xs">"Ya Allah, jadikanlah kami termasuk orang-orang yang berpuasa, yang mendirikan sholat malam, dan termasuk hamba-hamba-Mu yang shalih"</p>
+          </div>
+         </div>
+        </div><!-- Doa Penutup Majelis -->
+        <div class="bg-gradient-to-br from-rose-500/30 to-pink-500/30 rounded-xl p-5 border border-rose-300/30">
+         <h4 class="font-bold text-rose-300 mb-3 flex items-center gap-2"><span class="text-xl">📚</span> Doa Penutup Majelis Ilmu</h4>
+         <div class="bg-black/30 rounded-xl p-4 text-center">
+          <p class="arabic text-lg md:text-xl text-yellow-200 leading-loose mb-3">سُبْحَانَكَ اللّٰهُمَّ وَبِحَمْدِكَ أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا أَنْتَ أَسْتَغْفِرُكَ وَأَتُوْبُ إِلَيْكَ</p>
+          <p class="text-rose-200 text-sm italic mb-2">Subḫânakallâhumma wa biḫamdika asyhadu an-lâ ilâha illâ anta astaghfiruka wa atûbu ilaik</p>
+          <div class="bg-rose-500/30 rounded-lg p-2 mt-2">
+           <p class="text-rose-100 text-xs">"Mahasuci Engkau, ya Allah. Segala sanjungan untuk-Mu. Aku bersaksi bahwa tiada tuhan melainkan Engkau. Aku memohon ampun dan bertaubat kepada-Mu"</p>
+          </div>
+         </div>
+        </div><!-- Doa Qunut Witir -->
+        <div class="bg-gradient-to-br from-emerald-500/30 to-green-500/30 rounded-xl p-5 border border-emerald-300/30">
+         <h4 class="font-bold text-emerald-300 mb-3 flex items-center gap-2"><span class="text-xl">🤲</span> Doa Qunut Witir</h4>
+         <div class="bg-black/30 rounded-xl p-4 text-center">
+          <p class="arabic text-lg md:text-xl text-yellow-200 leading-loose mb-3">اللَّهُمَّ اهْدِنَا فِيمَنْ هَدَيْتَ وَعَافِنَا فِيمَنْ عَافَيْتَ وَتَوَلَّنَا فِيمَنْ تَوَلَّيْتَ</p>
+          <p class="text-emerald-200 text-sm italic mb-2">Allahummahdini fiiman hadait, wa 'aafini fiiman 'aafait, wa tawallani fiiman tawallait</p>
+          <div class="bg-emerald-500/30 rounded-lg p-2 mt-2">
+           <p class="text-emerald-100 text-xs">"Ya Allah, berilah aku petunjuk bersama orang-orang yang Engkau beri petunjuk, berilah aku kesehatan bersama orang-orang yang Engkau beri kesehatan, lindungilah aku bersama orang-orang yang Engkau lindungi"</p>
+          </div>
+         </div>
+        </div>
+       </div>
+      </div><!-- Quote Doa -->
+      <div class="mt-4 gradient-card rounded-2xl p-4 border border-white/20 text-center">
+       <p class="text-yellow-300 font-semibold">💫 Quote Motivasi</p>
+       <p class="text-purple-200 text-sm mt-2 italic">"Doa adalah otaknya ibadah." (HR. Tirmidzi)</p>
+      </div>
+     </div>
+    </main><!-- Footer -->
+    <footer class="relative z-20 text-center py-6 px-4">
+     <div class="gradient-card rounded-2xl p-4 max-w-md mx-auto border border-white/20">
+      <p class="text-yellow-300 font-semibold text-sm">🌙 Ramadhan Mubarak 🌙</p>
+      <p class="text-purple-200 text-xs mt-1">Semoga ibadah kita diterima Allah SWT</p>
+      <p class="text-purple-300 text-xs mt-2">📖 Mata Pelajaran Aqidah/Akhlak</p>
+      <div class="mt-3 pt-3 border-t border-white/20 space-y-1">
+       <p class="text-orange-300 font-semibold text-xs">Dibuat oleh:</p>
+       <p class="text-yellow-200 text-xs font-bold">✍️ Wawan Hermawan</p>
+       <p class="text-blue-200 text-xs">Guru Mata Pelajaran Aqidah/Akhlak</p>
+       <p class="text-green-200 text-xs">📍 MTSN Kota Cimahi</p>
+      </div>
+     </div>
+    </footer>
+   </div><!-- Toast Notification -->
+   <div id="toast" class="fixed bottom-20 left-1/2 transform -translate-x-1/2 bg-green-500 text-white px-6 py-3 rounded-xl shadow-2xl z-50 transition-all duration-300 opacity-0 pointer-events-none"><span id="toast-message">Data tersimpan!</span>
+   </div>
+  </div>
+  <script>
+    // Global variables
+    let currentDay = 1;
+    let amalanData = [];
+    let userAccounts = [];
+    let currentUser = null;
+    let config = {};
+    
+    const defaultConfig = {
+      app_title: 'Panduan Ramadhan Mubarak'
+    };
+    
+    const motivationalQuotes = [
+      '"Ramadhan datang kepadamu, bulan berkah di mana Allah menurunkan rahmat-Nya, menghapus dosa-dosa, dan mengabulkan doa."',
+      '"Puasa adalah perisai, maka janganlah berbicara kotor atau berbuat bodoh." (HR. Bukhari)',
+      '"Barangsiapa berpuasa Ramadhan karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu." (HR. Bukhari)',
+      '"Bulan Ramadhan adalah bulan kesabaran, dan balasan kesabaran adalah surga." (HR. Ibnu Khuzaimah)',
+      '"Setiap amal anak Adam dilipat gandakan, satu kebaikan dengan sepuluh kebaikan hingga tujuh ratus kali lipat." (HR. Muslim)',
+      '"Puasa dan Al-Quran akan memberi syafaat kepada hamba pada hari kiamat." (HR. Ahmad)',
+      '"Di bulan Ramadhan, pintu-pintu surga dibuka dan pintu-pintu neraka ditutup." (HR. Bukhari)',
+      '"Sholat malam di bulan Ramadhan karena iman dan mengharap pahala, diampuni dosa-dosanya yang telah lalu." (HR. Bukhari)',
+      '"Allah mempunyai orang-orang yang dibebaskan dari api neraka setiap malam di bulan Ramadhan." (HR. Tirmidzi)',
+      '"Berpuasalah, niscaya kalian akan sehat." (HR. Ibnu Sunni)'
+    ];
+
+    // Simple hash function
+    function hashPassword(password) {
+      let hash = 0;
+      for (let i = 0; i < password.length; i++) {
+        const char = password.charCodeAt(i);
+        hash = ((hash << 5) - hash) + char;
+        hash = hash & hash;
+      }
+      return 'hash_' + Math.abs(hash).toString(36);
+    }
+
+    // Auth functions
+    function toggleForm(form) {
+      document.getElementById('login-form').style.display = form === 'login' ? 'block' : 'none';
+      document.getElementById('signup-form').style.display = form === 'signup' ? 'block' : 'none';
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const username = document.getElementById('login-username').value.trim();
+      const password = document.getElementById('login-password').value;
+      
+      if (!username || !password) {
+        showToast('Username dan password harus diisi!');
+        return;
+      }
+      
+      // Find user in accounts
+      const user = userAccounts.find(u => u.username === username);
+      
+      if (!user) {
+        showToast('Username tidak ditemukan!');
+        return;
+      }
+      
+      if (user.password_hash !== hashPassword(password)) {
+        showToast('Password salah!');
+        return;
+      }
+      
+      // Login successful
+      currentUser = user;
+      showAuthScreen(false);
+      updateUserInfo();
+      loadUserAmalan();
+      
+      showToast('Login berhasil! Selamat datang ' + user.full_name + ' 🌙');
+      
+      // Clear form
+      document.getElementById('login-username').value = '';
+      document.getElementById('login-password').value = '';
+    }
+
+    async function handleSignup(e) {
+      e.preventDefault();
+      
+      const fullname = document.getElementById('signup-fullname').value.trim();
+      const username = document.getElementById('signup-username').value.trim();
+      const studentClass = document.getElementById('signup-class').value;
+      const school = document.getElementById('signup-school').value.trim();
+      const password = document.getElementById('signup-password').value;
+      const confirmPassword = document.getElementById('signup-confirm-password').value;
+      
+      // Validation
+      if (!fullname || !username || !studentClass || !school || !password) {
+        showToast('Semua field harus diisi!');
+        return;
+      }
+      
+      if (username.length < 4) {
+        showToast('Username minimal 4 karakter!');
+        return;
+      }
+      
+      if (password.length < 6) {
+        showToast('Password minimal 6 karakter!');
+        return;
+      }
+      
+      if (password !== confirmPassword) {
+        showToast('Password tidak sesuai!');
+        return;
+      }
+      
+      // Check if username exists
+      const userExists = userAccounts.find(u => u.username === username);
+      if (userExists) {
+        showToast('Username sudah terdaftar!');
+        return;
+      }
+      
+      // Create new user account
+      const newUser = {
+        type: 'account',
+        username: username,
+        password_hash: hashPassword(password),
+        full_name: fullname,
+        student_class: studentClass,
+        school: school,
+        created_at: new Date().toISOString()
+      };
+      
+      try {
+        const result = await window.dataSdk.create(newUser);
+        if (result.isOk) {
+          showToast('Akun berhasil dibuat! Silakan login.');
+          toggleForm('login');
+          document.getElementById('signup-fullname').value = '';
+          document.getElementById('signup-username').value = '';
+          document.getElementById('signup-class').value = '';
+          document.getElementById('signup-school').value = '';
+          document.getElementById('signup-password').value = '';
+          document.getElementById('signup-confirm-password').value = '';
+        } else {
+          showToast('Gagal membuat akun, coba lagi!');
+        }
+      } catch (error) {
+        showToast('Terjadi kesalahan!');
+      }
+    }
+
+    async function handleLogout() {
+      currentUser = null;
+      amalanData = [];
+      showAuthScreen(true);
+      showToast('Logout berhasil!');
+    }
+
+    function showAuthScreen(show) {
+      document.getElementById('auth-screen').style.display = show ? 'flex' : 'none';
+      document.getElementById('main-app').style.display = show ? 'none' : 'block';
+    }
+
+    function updateUserInfo() {
+      if (currentUser) {
+        document.getElementById('user-info').textContent = '👤 ' + currentUser.full_name + ' (' + currentUser.student_class + ')';
+      }
+    }
+
+    function loadUserAmalan() {
+      // Filter amalan for current user
+      amalanData = amalanData.filter(a => a.user_id === currentUser.__backendId);
+      generateDayButtons();
+      updateProgress();
+    }
+
+    // Initialize stars
+    function createStars(containerId = 'stars-container') {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      container.innerHTML = '';
+      for (let i = 0; i < 50; i++) {
+        const star = document.createElement('div');
+        star.className = 'star animate-twinkle';
+        star.style.width = Math.random() * 4 + 1 + 'px';
+        star.style.height = star.style.width;
+        star.style.left = Math.random() * 100 + '%';
+        star.style.top = Math.random() * 100 + '%';
+        star.style.animationDelay = Math.random() * 3 + 's';
+        container.appendChild(star);
+      }
+    }
+
+    // Navigation
+    function showPage(pageId) {
+      document.querySelectorAll('.page-content').forEach(page => {
+        page.classList.remove('active');
+      });
+      document.querySelectorAll('.nav-item').forEach(btn => {
+        btn.classList.remove('active');
+        btn.style.background = '';
+      });
+      
+      const targetPage = document.getElementById('page-' + pageId);
+      if (targetPage) {
+        targetPage.classList.add('active');
+      }
+      
+      const targetBtn = document.querySelector(`[data-page="${pageId}"]`);
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+      }
+      
+      updateQuote(pageId);
+    }
+
+    // Puasa tabs
+    function showPuasaTab(tabId) {
+      document.querySelectorAll('.puasa-content').forEach(tab => {
+        tab.style.display = 'none';
+        tab.classList.remove('active');
+      });
+      document.querySelectorAll('.puasa-tab').forEach(btn => {
+        btn.classList.remove('active');
+        btn.style.background = 'rgba(255,255,255,0.1)';
+        btn.style.borderColor = 'rgba(255,255,255,0.2)';
+      });
+      
+      const targetTab = document.getElementById('tab-' + tabId);
+      if (targetTab) {
+        targetTab.style.display = 'block';
+        targetTab.classList.add('active');
+      }
+      
+      const targetBtn = document.querySelector(`[data-tab="${tabId}"]`);
+      if (targetBtn) {
+        targetBtn.classList.add('active');
+        targetBtn.style.background = 'rgba(251, 191, 36, 0.3)';
+        targetBtn.style.borderColor = 'rgba(251, 191, 36, 0.5)';
+      }
+    }
+
+    // Generate day buttons
+    function generateDayButtons() {
+      const container = document.getElementById('day-buttons');
+      container.innerHTML = '';
+      for (let i = 1; i <= 30; i++) {
+        const btn = document.createElement('button');
+        btn.className = `day-btn px-3 py-1 rounded-full text-sm font-semibold transition-all ${i === currentDay ? 'gradient-btn text-gray-900' : 'bg-white/10 text-white hover:bg-white/20'}`;
+        btn.textContent = i;
+        btn.onclick = () => selectDay(i);
+        container.appendChild(btn);
+      }
+    }
+
+    // Select day
+    function selectDay(day) {
+      currentDay = day;
+      document.getElementById('current-day-display').textContent = 'Hari ke-' + day;
+      
+      document.querySelectorAll('.day-btn').forEach((btn, idx) => {
+        if (idx + 1 === day) {
+          btn.className = 'day-btn px-3 py-1 rounded-full text-sm font-semibold transition-all gradient-btn text-gray-900';
+        } else {
+          btn.className = 'day-btn px-3 py-1 rounded-full text-sm font-semibold transition-all bg-white/10 text-white hover:bg-white/20';
+        }
+      });
+      
+      loadDayData(day);
+      document.getElementById('amalan-quote').textContent = motivationalQuotes[day - 1] || motivationalQuotes[0];
+    }
+
+    // Load day data
+    function loadDayData(day) {
+      const dayData = amalanData.find(d => d.day === day && d.user_id === currentUser.__backendId);
+      
+      document.getElementById('sholat-subuh').checked = dayData?.sholat_subuh || false;
+      document.getElementById('sholat-dzuhur').checked = dayData?.sholat_dzuhur || false;
+      document.getElementById('sholat-ashar').checked = dayData?.sholat_ashar || false;
+      document.getElementById('sholat-maghrib').checked = dayData?.sholat_maghrib || false;
+      document.getElementById('sholat-isya').checked = dayData?.sholat_isya || false;
+      document.getElementById('sholat-tarawih').checked = dayData?.sholat_tarawih || false;
+      document.getElementById('infaq').checked = dayData?.infaq || false;
+      document.getElementById('dzikir').checked = dayData?.dzikir || false;
+      document.getElementById('tilawah-pages').value = dayData?.tilawah_pages || 0;
+    }
+
+    // Adjust tilawah
+    function adjustTilawah(change) {
+      const input = document.getElementById('tilawah-pages');
+      let value = parseInt(input.value) || 0;
+      value = Math.max(0, Math.min(50, value + change));
+      input.value = value;
+    }
+
+    // Save amalan
+    async function saveAmalan() {
+      if (!currentUser) {
+        showToast('Silakan login terlebih dahulu!');
+        return;
+      }
+      
+      const btn = document.getElementById('save-amalan-btn');
+      btn.disabled = true;
+      btn.textContent = '⏳ Menyimpan...';
+      
+      const newData = {
+        type: 'amalan',
+        user_id: currentUser.__backendId,
+        day: currentDay,
+        sholat_subuh: document.getElementById('sholat-subuh').checked,
+        sholat_dzuhur: document.getElementById('sholat-dzuhur').checked,
+        sholat_ashar: document.getElementById('sholat-ashar').checked,
+        sholat_maghrib: document.getElementById('sholat-maghrib').checked,
+        sholat_isya: document.getElementById('sholat-isya').checked,
+        sholat_tarawih: document.getElementById('sholat-tarawih').checked,
+        infaq: document.getElementById('infaq').checked,
+        dzikir: document.getElementById('dzikir').checked,
+        tilawah_pages: parseInt(document.getElementById('tilawah-pages').value) || 0,
+        date_created: new Date().toISOString()
+      };
+      
+      try {
+        const existingData = amalanData.find(d => d.day === currentDay && d.user_id === currentUser.__backendId);
+        
+        if (existingData) {
+          const updatedData = { ...existingData, ...newData };
+          const result = await window.dataSdk.update(updatedData);
+          if (result.isOk) {
+            showToast('Amalan hari ke-' + currentDay + ' berhasil diperbarui! ✨');
+          } else {
+            showToast('Gagal menyimpan, coba lagi');
+          }
+        } else {
+          const result = await window.dataSdk.create(newData);
+          if (result.isOk) {
+            showToast('Amalan hari ke-' + currentDay + ' berhasil disimpan! 🌙');
+          } else {
+            showToast('Gagal menyimpan, coba lagi');
+          }
+        }
+      } catch (error) {
+        showToast('Terjadi kesalahan, coba lagi');
+      }
+      
+      btn.disabled = false;
+      btn.textContent = '💾 Simpan Amalan Hari Ini';
+    }
+
+    // Update progress
+    function updateProgress() {
+      if (!currentUser) return;
+      
+      const userData = amalanData.filter(d => d.user_id === currentUser.__backendId);
+      let totalSholat = 0;
+      let totalInfaq = 0;
+      let totalTilawah = 0;
+      
+      userData.forEach(day => {
+        if (day.sholat_subuh) totalSholat++;
+        if (day.sholat_dzuhur) totalSholat++;
+        if (day.sholat_ashar) totalSholat++;
+        if (day.sholat_maghrib) totalSholat++;
+        if (day.sholat_isya) totalSholat++;
+        if (day.sholat_tarawih) totalSholat++;
+        if (day.infaq) totalInfaq++;
+        totalTilawah += day.tilawah_pages || 0;
+      });
+      
+      document.getElementById('total-sholat').textContent = totalSholat;
+      document.getElementById('total-infaq').textContent = totalInfaq;
+      document.getElementById('total-tilawah').textContent = totalTilawah;
+      document.getElementById('total-days').textContent = userData.length;
+      
+      document.querySelectorAll('.day-btn').forEach((btn, idx) => {
+        const dayNum = idx + 1;
+        const hasData = userData.some(d => d.day === dayNum);
+        if (hasData && dayNum !== currentDay) {
+          btn.classList.add('ring-2', 'ring-green-400');
+        } else {
+          btn.classList.remove('ring-2', 'ring-green-400');
+        }
+      });
+    }
+
+    // Calculate target
+    function calculateTarget() {
+      const target = parseInt(document.getElementById('target-khatam').value) || 1;
+      const days = parseInt(document.getElementById('remaining-days').value) || 30;
+      const totalJuz = target * 30;
+      const dailyJuz = (totalJuz / days).toFixed(1);
+      document.getElementById('daily-target').textContent = dailyJuz + ' Juz';
+    }
+
+    // Update time
+    function updateTime() {
+      const now = new Date();
+      const timeStr = now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+      const dateStr = now.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      document.getElementById('current-time').textContent = timeStr;
+      document.getElementById('current-date').textContent = dateStr;
+    }
+
+    // Toast
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-message').textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      
+      setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+      }, 3000);
+    }
+
+    // Update quote
+    function updateQuote(pageId) {
+      const randomQuote = motivationalQuotes[Math.floor(Math.random() * motivationalQuotes.length)];
+      const homeQuote = document.getElementById('daily-quote-home');
+      if (homeQuote) {
+        homeQuote.textContent = randomQuote;
+      }
+    }
+
+    // Data SDK Handler
+    const dataHandler = {
+      onDataChanged(data) {
+        // Separate accounts and amalan data
+        userAccounts = data.filter(d => d.type === 'account');
+        amalanData = data.filter(d => d.type === 'amalan');
+        
+        if (currentUser) {
+          loadUserAmalan();
+        }
+      }
+    };
+
+    // Element SDK Handler
+    async function initElementSdk() {
+      if (window.elementSdk) {
+        await window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (newConfig) => {
+            config = newConfig;
+            const title = config.app_title || defaultConfig.app_title;
+            document.getElementById('main-title').innerHTML = '🌙 ' + title + ' 🌙';
+          },
+          mapToCapabilities: (cfg) => ({
+            recolorables: [],
+            borderables: [],
+            fontEditable: undefined,
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (cfg) => new Map([
+            ['app_title', cfg.app_title || defaultConfig.app_title]
+          ])
+        });
+      }
+    }
+
+    // Initialize
+    async function init() {
+      createStars('stars-container');
+      createStars('stars-container-auth');
+      calculateTarget();
+      updateTime();
+      setInterval(updateTime, 1000);
+      showAuthScreen(true);
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.init(dataHandler);
+        if (!result.isOk) {
+          console.error('Failed to initialize Data SDK');
+        }
+      }
+      
+      await initElementSdk();
+    }
+
+    init();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9d27e43aa4824491',t:'MTc3MTg2MTk1OS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
